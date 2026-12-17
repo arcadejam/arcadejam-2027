@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth scroll-pt-24">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description"
+    content="IV Jam Attack!: Jornada de videojuegos indie y programación en Viator. Charlas, presentaciones de proyectos, networking y más. Organizado por Arcade Bits con la colaboración del IES Al-Andalus, La Jaquería y el Ayuntamiento de Viator.">
+  <title>Jam Attack! 4 - 11 y 12 de Junio de 2027</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="css/style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Orbitron:wght@600;800&display=swap"
+    rel="stylesheet">
+  <link rel="icon" type="image/png" href="img/faviconjam.png">
+</head>
+
+<body
+  class="bg-gradient-to-br from-gray-900 to-[#4a004a]/40 text-gray-100 font-sans leading-relaxed min-h-screen relative overflow-x-hidden">
+
+  <nav
+    class="bg-[#4a004a]/90 border-b-2 border-[#a64ca6] text-white shadow-[0_4px_18px_rgba(166,76,166,0.35)] sticky top-0 z-50 backdrop-blur-md">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex justify-between items-center h-16">
+        <a href="#home"
+          class="flex items-center gap-2 flex-shrink-0 font-bold font-press-start text-yellow-400 text-[10px] md:text-xs hover:text-white transition-colors">
+          <span class="hidden sm:inline text-base">🎮</span> Jam Attack! 4
+        </a>
+        <div class="lg:hidden">
+          <button id="menu-toggle" aria-label="Menú"
+            class="text-white focus:outline-none focus:ring-2 focus:ring-[#a64ca6] p-2">
+            <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"
+              stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+          </button>
+        </div>
+        <div class="hidden lg:flex items-center space-x-6 text-sm font-semibold font-display tracking-wide"
+          id="nav-links"></div>
+      </div>
+    </div>
+    <div id="mobile-menu" class="hidden lg:hidden px-4 pb-4 space-y-2 bg-[#4a004a] text-center font-display"></div>
+  </nav>
+
+<!-- HERO -->
+<header id="home" class="px-4 md:px-8 pt-10 pb-16 w-full relative scanlines">
+  <div class="container mx-auto max-w-6xl">
+    <div class="grid grid-cols-1 lg:grid-cols-[minmax(260px,300px)_minmax(0,1fr)] gap-8 lg:gap-10 items-center">
+
+      <!-- Lado derecho: cartel protagonista -->
+      <div class="order-2 lg:order-2 flex justify-center lg:justify-end px-2 lg:pr-6">
+        <iframe src="img/cartel_jam_attack_4.html" title="Cartel Jam Attack 4"
+          style="border:0; width:100%; max-width:380px; aspect-ratio:5/7; display:block;" loading="lazy"></iframe>
+      </div>
+
+      <!-- Lado izquierdo: título + countdown -->
+      <div class="order-1 lg:order-1 flex flex-col items-center lg:items-start text-center lg:text-left gap-6">
+        <div class="font-display text-[#22d3ee] text-sm tracking-[0.3em] uppercase"
+          style="text-shadow:0 0 8px rgba(34,211,238,.6)">
+          Arcade Bits presenta
+        </div>
+        <h1
+          class="text-4xl md:text-5xl lg:text-6xl font-extrabold tracking-tighter text-[#a64ca6] font-press-start leading-tight drop-shadow-[0_0_12px_rgba(166,76,166,0.6)]">
+          JAM <br><span class="text-white">ATTACK! <span class="text-yellow-400">4</span></span>
+        </h1>
+        <p class="text-lg md:text-xl font-semibold text-yellow-400 uppercase font-display tracking-wider"
+          data-jam="fechaCabecera"></p>
+
+        <!-- Countdown marcador arcade -->
+        <div class="w-full">
+          <p id="countdown-label" class="text-xs text-[#e8d8f0] mb-2 font-display tracking-widest uppercase"></p>
+          <div class="flex justify-center lg:justify-start items-stretch gap-1.5">
+            <div class="flex flex-col items-center">
+              <span id="days"
+                class="arcade-digit clip-bevel-sm text-lg md:text-2xl font-bold px-2 py-2 min-w-[3.5rem] text-center">000</span>
+              <span
+                class="mt-2 text-[10px] md:text-xs uppercase text-[#a64ca6] font-press-start tracking-wide">Días</span>
+            </div>
+            <span class="arcade-sep text-2xl font-bold self-center">:</span>
+            <div class="flex flex-col items-center">
+              <span id="hours"
+                class="arcade-digit clip-bevel-sm text-lg md:text-2xl font-bold px-2 py-2 min-w-[3.5rem] text-center">00</span>
+              <span
+                class="mt-2 text-[10px] md:text-xs uppercase text-[#a64ca6] font-press-start tracking-wide">Hrs</span>
+            </div>
+            <span class="arcade-sep text-2xl font-bold self-center">:</span>
+            <div class="flex flex-col items-center">
+              <span id="minutes"
+                class="arcade-digit clip-bevel-sm text-lg md:text-2xl font-bold px-2 py-2 min-w-[3.5rem] text-center">00</span>
+              <span
+                class="mt-2 text-[10px] md:text-xs uppercase text-[#a64ca6] font-press-start tracking-wide">Min</span>
+            </div>
+            <span class="arcade-sep text-2xl font-bold self-center">:</span>
+            <div class="flex flex-col items-center">
+              <span id="seconds"
+                class="arcade-digit clip-bevel-sm text-lg md:text-2xl font-bold px-2 py-2 min-w-[3.5rem] text-center">00</span>
+              <span
+                class="mt-2 text-[10px] md:text-xs uppercase text-[#a64ca6] font-press-start tracking-wide">Seg</span>
+            </div>
+          </div>
+        </div>
+
+        <a id="btn-inscripcion" target="_blank" rel="noopener"
+          class="btn-neon clip-bevel inline-block text-white font-press-start text-[10px] md:text-xs py-4 px-10 transition-all duration-300">
+          Inscríbete Ahora
+        </a>
+      </div>
+    </div>
+  </div>
+</header>
+
+  <!-- PROGRAMA -->
+  <section id="programa" class="px-4 md:px-8 mb-16">
+    <div class="container mx-auto max-w-6xl">
+      <div class="neon-card clip-bevel rounded-2xl p-6 md:p-10 backdrop-blur-sm">
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 lg:gap-12 items-center">
+          <div class="lg:col-span-2 text-gray-200" id="intro"></div>
+          <div class="flex justify-center">
+            <img src="img/JA-PJ_480x480.png" alt="Logo evento"
+              class="w-44 md:w-56 lg:w-full max-w-[260px] object-contain drop-shadow-[0_0_15px_rgba(166,76,166,0.6)]">
+          </div>
+        </div>
+
+        <div class="mt-12 w-full" id="horario">
+          <h3
+            class="font-press-start text-sm md:text-base text-yellow-400 mb-8 text-center drop-shadow-[0_0_8px_rgba(250,204,21,0.6)]">
+            Horario del Evento</h3>
+          <div id="tabla-programa" class="space-y-6"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- INVITADOS -->
+  <section id="invitados" class="px-4 md:px-8 mb-16">
+    <div class="container mx-auto max-w-6xl">
+      <div class="text-center mb-8">
+        <h3 class="font-press-start text-sm md:text-base text-yellow-400 drop-shadow-[0_0_8px_rgba(250,204,21,0.6)]">
+          INVITADOS</h3>
+        <div class="arcade-rule mx-auto mt-4 w-40"></div>
+      </div>
+      <div id="lista-invitados" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+    </div>
+  </section>
+
+  <!-- CÓMO LLEGAR -->
+  <section id="plano" class="px-4 md:px-8 mb-16">
+    <div class="container mx-auto max-w-6xl">
+      <div class="neon-card clip-bevel rounded-2xl p-6 md:p-10">
+        <div id="como-llegar" class="w-full">
+          <h4 class="text-yellow-400 font-press-start text-xs md:text-sm mb-4 text-center">Cómo llegar</h4>
+          <p class="text-base text-center mb-6 text-gray-300">
+            El evento se llevará a cabo en la <span class="font-bold text-white">Casa de la Cultura</span>, ubicada en
+            <a href="https://maps.app.goo.gl/x1BiqpQvCTVr6pQMA"
+              class="text-yellow-400 hover:text-white hover:underline block mt-2 transition-colors">Calle Pte., 4, 04240
+              Viator, Almería.</a>
+          </p>
+          <div
+            class="w-full h-72 md:h-96 lg:h-[450px] rounded-lg overflow-hidden border-2 border-[#a64ca6] shadow-[0_0_18px_rgba(166,76,166,.35)]">
+            <iframe class="w-full h-full border-0 grayscale hover:grayscale-0 transition-all duration-500"
+              loading="lazy" allowfullscreen
+              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3191.1693828915013!2d-2.4258478889422785!3d36.88629596272622!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xd7a9f9df5c999c1%3A0xae9e4e9290cf1f54!2sCasa%20de%20Cultura!5e0!3m2!1ses!2ses!4v1749134422962!5m2!1ses!2ses"></iframe>
+          </div>
+          <h4 class="text-yellow-400 font-press-start text-xs md:text-sm mt-8 mb-4 text-center">Plano del Evento</h4>
+          <img src="img/planojam4.png" alt="Plano del evento (próximamente)"
+            class="w-full max-w-3xl mx-auto rounded-lg border-2 border-[#a64ca6]"
+            onerror="this.replaceWith(Object.assign(document.createElement('p'),{className:'text-center text-gray-400',textContent:'Plano disponible próximamente.'}))" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EDICIONES ANTERIORES -->
+  <section id="ediciones-anteriores" class="px-4 md:px-8 mb-16">
+    <div class="container mx-auto max-w-6xl">
+      <div class="neon-card clip-bevel rounded-2xl p-6 md:p-10">
+        <div class="text-center mb-8">
+          <h3 class="font-press-start text-sm md:text-base text-yellow-400 drop-shadow-[0_0_8px_rgba(250,204,21,0.6)]">
+            EDICIONES ANTERIORES</h3>
+          <div class="arcade-rule mx-auto mt-4 w-40"></div>
+        </div>
+        <div id="ediciones" class="flex flex-wrap items-start justify-center gap-10"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ORGANIZA + COLABORA -->
+  <section id="organiza" class="px-4 md:px-8 mb-16">
+    <div class="container mx-auto max-w-6xl">
+      <div class="neon-card clip-bevel rounded-2xl p-6 md:p-10">
+        <div class="text-center mb-8">
+          <h3 class="font-press-start text-sm md:text-base text-yellow-400 drop-shadow-[0_0_8px_rgba(250,204,21,0.6)]">
+            ORGANIZA</h3>
+          <div class="arcade-rule mx-auto mt-4 w-40"></div>
+        </div>
+        <div id="logos-organiza" class="grid grid-cols-1 sm:grid-cols-3 gap-4 md:gap-6 mb-16"></div>
+        <div class="text-center mb-8">
+          <h4 class="font-press-start text-xs md:text-sm text-yellow-400 drop-shadow-[0_0_8px_rgba(250,204,21,0.6)]">
+            COLABORA</h4>
+          <div class="arcade-rule mx-auto mt-4 w-32"></div>
+        </div>
+        <div id="logos-colabora" class="grid grid-cols-1 lg:grid-cols-3 gap-4 md:gap-6"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACTO -->
+  <section id="contacto" class="px-4 md:px-8 mb-16">
+    <div class="container mx-auto max-w-6xl">
+      <div class="neon-card clip-bevel rounded-3xl p-8 md:p-12 text-center">
+        <h3 class="font-press-start text-lg md:text-2xl text-yellow-400 mb-6">CONTACTO</h3>
+        <p class="mb-10 text-lg text-gray-200">Si tienes alguna pregunta o necesitas más información, ponte en contacto
+          con nosotros:</p>
+        <div class="flex justify-center mb-12">
+          <a target="_blank" rel="noopener" href="https://arcadebits.es/pages/contacto"
+            class="btn-neon clip-bevel inline-block text-white font-press-start text-[10px] md:text-sm py-5 px-8 transition-all duration-300">Formulario
+            de Contacto</a>
+        </div>
+        <hr class="border-gray-700/50 mb-8 w-2/3 mx-auto">
+        <p class="mb-6 text-gray-400 text-sm font-semibold uppercase tracking-widest">Síguenos en nuestras redes
+          sociales:
+        </p>
+        <div class="flex justify-center gap-8 bg-gray-900/60 p-5 rounded-full inline-flex border border-[#a64ca6]">
+          <a href="https://x.com/arcadebits" target="_blank" rel="noopener" aria-label="X (Twitter)"><img
+              src="img/xlogo.webp" alt="X" class="h-8 w-8 hover:scale-125 transition-transform" /></a>
+          <a href="https://facebook.com/arcadebits" target="_blank" rel="noopener" aria-label="Facebook"><img
+              src="img/facebooklogo.png" alt="Facebook" class="h-8 w-8 hover:scale-125 transition-transform" /></a>
+          <a href="https://instagram.com/arcadebits" target="_blank" rel="noopener" aria-label="Instagram"><img
+              src="img/instagram.webp" alt="Instagram" class="h-8 w-8 hover:scale-125 transition-transform" /></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="mt-20 py-10 border-t-2 border-[#a64ca6] bg-[#4a004a]/80">
+    <div class="container mx-auto text-center px-4">
+      <h3 class="font-press-start text-lg text-yellow-400 mb-4 tracking-widest">JAM ATTACK! 4</h3>
+      <p class="text-xs text-gray-300 font-mono uppercase tracking-wider">© 2027
+        <a href="https://arcadebits.es/" target="_blank" rel="noopener"
+          class="text-[#a64ca6] font-bold hover:text-white transition-colors">Arcade Bits</a>. Todos los derechos
+        reservados.
+      </p>
+    </div>
+  </footer>
+
+  <!-- Botones laterales de redes sociales -->
+  <div class="fixed bottom-4 right-4 md:bottom-6 md:right-6 flex flex-col gap-1 md:gap-2 z-50">
+    <a href="https://x.com/arcadebits" title="X (Twitter)" target="_blank" rel="noopener" aria-label="X (Twitter)"
+      class="bg-gray-900/80 p-2 md:p-3 rounded-full border border-[#a64ca6] shadow-[0_0_10px_rgba(166,76,166,0.3)] hover:scale-110 hover:shadow-[0_0_15px_rgba(166,76,166,0.6)] transition-all duration-300 flex items-center justify-center">
+      <img src="img/xlogo.webp" alt="X (Twitter)" class="h-5 w-5 md:h-8 md:w-8 object-contain" />
+    </a>
+    <a href="https://facebook.com/arcadebits" title="Facebook" target="_blank" rel="noopener" aria-label="Facebook"
+      class="bg-gray-900/80 p-2 md:p-3 rounded-full border border-[#a64ca6] shadow-[0_0_10px_rgba(166,76,166,0.3)] hover:scale-110 hover:shadow-[0_0_15px_rgba(166,76,166,0.6)] transition-all duration-300 flex items-center justify-center">
+      <img src="img/facebooklogo.png" alt="Facebook" class="h-5 w-5 md:h-8 md:w-8 object-contain" />
+    </a>
+    <a href="https://instagram.com/arcadebits" title="Instagram" target="_blank" rel="noopener" aria-label="Instagram"
+      class="bg-gray-900/80 p-2 md:p-3 rounded-full border border-[#a64ca6] shadow-[0_0_10px_rgba(166,76,166,0.3)] hover:scale-110 hover:shadow-[0_0_15px_rgba(166,76,166,0.6)] transition-all duration-300 flex items-center justify-center">
+      <img src="img/instagram.webp" alt="Instagram" class="h-5 w-5 md:h-8 md:w-8 object-contain" />
+    </a>
+  </div>
+
+  <script>
+    /* =====================================================================
+       ✏️  EDITA AQUÍ: todo el contenido de la web sale de este bloque
+       ===================================================================== */
+    const JAM = {
+      edicion: 4,
+      fechaCabecera: "Días 11 y 12 de junio de 2027",
+      cuentaAtras: "2027-06-12T19:00:00",         // fecha límite de entrega
+      textoCuentaAtras: "Tiempo para entregar el proyecto:",
+      tema: "Por anunciar",                       // se revela en la apertura
+      urlInscripcion: "#",                        // ← pon aquí el enlace del formulario
+
+      // Invitados: añade, quita o cambia. "pendiente: true" muestra un hueco "?".
+      invitados: [
+        { id: "invitado-1", nombre: "Invitado/a por confirmar", rol: "Charla inaugural", charla: "Título por confirmar", foto: "", pendiente: true },
+        { id: "invitado-2", nombre: "Invitado/a por confirmar", rol: "Presentación del tema", charla: "Título por confirmar", foto: "", pendiente: true },
+        { id: "invitado-3", nombre: "Invitado/a por confirmar", rol: "Desarrollo indie", charla: "Título por confirmar", foto: "", pendiente: true },
+        { id: "invitado-4", nombre: "Invitado/a por confirmar", rol: "Arte y narrativa", charla: "Título por confirmar", foto: "", pendiente: true },
+        { id: "invitado-5", nombre: "Invitado/a por confirmar", rol: "Audio y música", charla: "Título por confirmar", foto: "", pendiente: true },
+        { id: "invitado-6", nombre: "Invitado/a por confirmar", rol: "Entrevista de cierre", charla: "Título por confirmar", foto: "", pendiente: true },
+      ],
+
+      // Programa: cambia horas y textos. "inv" enlaza con el id de un invitado.
+      programa: [
+        {
+          dia: "11 de Junio", items: [
+            { hora: "17:00 - 17:25", texto: "Apertura y presentación." },
+            { hora: "17:25 - 17:50", centro: "IES Al-Andalus", texto: "Presentación del Curso de especialización." },
+            { hora: "17:50 - 18:20", centro: "IES Al-Andalus", texto: "Presentación de proyectos y demos." },
+            { hora: "18:20 - 19:00", inv: "invitado-1", texto: "Charla inaugural: cómo sobrevivir a una gamejam." },
+            { hora: "19:00", texto: "Cierre de la jornada." },
+          ]
+        },
+        {
+          dia: "12 de Junio", items: [
+            { hora: "09:00 - 09:30", texto: "Presentación del tema y formación de equipos.", inv: "invitado-2" },
+            { hora: "09:30 - 20:00", lista: ["Creación del juego «trabajo».", "Free play de consolas y juegos."] },
+            { hora: "10:30 - 11:15", inv: "invitado-3", texto: "Charla de desarrollo indie." },
+            { hora: "11:30 - 12:15", inv: "invitado-4", texto: "Charla de arte y narrativa." },
+            { hora: "13:30 - 15:30", texto: "Descanso y comida." },
+            { hora: "16:00 - 16:45", inv: "invitado-5", texto: "Charla de audio y música para videojuegos." },
+            { hora: "17:30 - 18:15", inv: "invitado-6", texto: "Entrevista de cierre." },
+            { hora: "19:00", texto: "Entrega de proyectos, fecha límite.", destacado: true },
+            { hora: "19:00 - 20:00", texto: "Presentación de proyectos." },
+            { hora: "20:00 - 20:30", texto: "Entrega de premios." },
+          ]
+        },
+      ],
+
+      ediciones: [
+        { anio: "2025", url: "https://arcadejam.github.io/2025/", img: "img/cartel2025.jpg" },
+        { anio: "2026", url: "https://arcadejam.github.io/2026/", img: "img/cartel2026.png" },
+      ],
+      organiza: [
+        { nombre: "Arcade Bits", url: "https://arcadebits.es/", img: "img/logoarcade.png" },
+        { nombre: "Ayuntamiento de Viator", url: "https://viator.es/", img: "img/AyuViator.png" },
+        { nombre: "IES Al-Andalus", url: "https://iesalandalus.org/", img: "img/logoies.png" },
+      ],
+      colabora: [
+        { nombre: "La Jaquería", url: "https://lajaqueria.org/", img: "img/jaqueria.png" },
+        { nombre: "Hundred Games", url: "https://hundredgames.io/", img: "img/hundredgames.png" },
+        { nombre: "Make Classic Games", url: "https://www.twitch.tv/makeclassicgames/", img: "img/mkg.png" },
+      ],
+    };
+    /* ===================== FIN DE LA ZONA EDITABLE ===================== */
+
+    const $ = (s, r = document) => r.querySelector(s);
+    const esc = t => String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+    const inv = id => JAM.invitados.find(i => i.id === id);
+    const initials = n => n.split(' ').map(p => p[0]).slice(0, 2).join('').toUpperCase();
+    const link = "text-[#F472B6] font-bold hover:text-[#ff7eff] hover:underline";
+
+    // Navegación
+    const nav = [["#home", "Inicio"], ["#horario", "Programa"], ["#invitados", "Invitados"], ["#como-llegar", "Cómo llegar"], ["#ediciones-anteriores", "Ediciones anteriores"], ["#organiza", "Organiza"], ["#contacto", "Contacto"]];
+    $('#nav-links').innerHTML = nav.map(([h, t]) => `<a href="${h}" class="hover:text-yellow-400 transition px-1">${t}</a>`).join('');
+    $('#mobile-menu').innerHTML = nav.map(([h, t]) => `<a href="${h}" class="block hover:text-yellow-400 py-1">${t}</a>`).join('');
+    $('#menu-toggle').addEventListener('click', () => $('#mobile-menu').classList.toggle('hidden'));
+
+    // Cabecera
+    $('[data-jam="fechaCabecera"]').textContent = JAM.fechaCabecera;
+    $('#btn-inscripcion').href = JAM.urlInscripcion;
+    $('#countdown-label').textContent = JAM.textoCuentaAtras;
+
+    // Texto introductorio
+    $('#intro').innerHTML = `
+      Este evento único se llevará a cabo el <strong class="text-yellow-400">11 de junio</strong> de 17:00 a 19:00 y el
+      <strong class="text-yellow-400">12 de junio</strong> de 09:00 a 21:00 en la
+      <a href="https://maps.app.goo.gl/Tt5JT6M7oHGuxsg58" target="_blank" rel="noopener" class="text-[#a64ca6] hover:text-[#ff7eff] hover:underline font-bold">Casa de la Cultura</a> en Viator. 🎮<br><br>
+      Contaremos con la colaboración de <strong>I.E.S. Al-Andalus</strong>, <strong>La Jaquería</strong> y el <strong>Ayuntamiento de Viator</strong>. 🕹️<br><br>
+      Una jornada para crear un videojuego desde cero, con charlas inspiradoras, presentaciones de proyectos y mucho más.<br><br>
+      Los participantes podrán usar el software de <a href="https://hundredgames.io/" target="_blank" rel="noopener" class="text-[#a64ca6] hover:text-[#ff7eff] hover:underline font-bold">Hundred Games</a> con herramientas profesionales de forma gratuita.<br><br>
+      ¡Llega la Jam Attack ${JAM.edicion}! El tema de esta edición es <strong>${esc(JAM.tema)}</strong>.`;
+
+    // Programa como línea de tiempo vertical (timeline)
+    $('#tabla-programa').innerHTML = JAM.programa.map(d => `
+      <div>
+        <div class="font-press-start text-xs text-yellow-400 bg-[#4a004a]/60 border-l-4 border-[#a64ca6] px-4 py-2 uppercase tracking-widest mb-3 clip-bevel-sm">${esc(d.dia)}</div>
+        <div class="tl space-y-3">
+          ${d.items.map(it => {
+      const i = it.inv && inv(it.inv);
+      let act = it.lista
+        ? `<ul class="space-y-1 mt-1">${it.lista.map(l => `<li class="text-gray-300">• ${esc(l)}</li>`).join('')}</ul>`
+        : i ? `<a href="#${i.id}" class="${link}">${esc(i.nombre)}</a> <span class="text-gray-300">— ${esc(it.texto)}</span>`
+          : it.centro ? `<span class="text-[#F472B6] font-bold">${esc(it.centro)}</span> <span class="text-gray-300">— ${esc(it.texto)}</span>`
+            : `<span class="text-gray-200">${esc(it.texto)}</span>`;
+      return `<div class="tl-item ${it.destacado ? 'hot' : ''}">
+              <div class="font-mono text-sm text-cyan-300 mb-0.5">${esc(it.hora)}</div>
+              <div class="${it.destacado ? 'text-pink-400 font-bold' : 'text-gray-100'} text-sm md:text-base">${act}</div>
+            </div>`;
+    }).join('')}
+        </div>
+      </div>`).join('');
+
+    // Invitados (web) — tarjetas con borde neón
+    $('#lista-invitados').innerHTML = JAM.invitados.map(i => `
+      <article id="${i.id}" class="neon-card clip-bevel rounded-xl p-5 text-center scroll-mt-24 transition-all duration-300">
+        <div class="w-28 h-28 mx-auto rounded-full border-4 border-dashed border-[#a64ca6] overflow-hidden flex items-center justify-center bg-[#4a004a]/50 mb-4">
+          ${i.foto ? `<img src="${esc(i.foto)}" alt="${esc(i.nombre)}" class="w-full h-full object-cover">` : `<span class="font-press-start text-2xl text-yellow-400">${i.pendiente ? '?' : initials(i.nombre)}</span>`}
+        </div>
+        <h4 class="font-bold text-white font-display tracking-wide">${esc(i.nombre)}</h4>
+        <p class="text-xs text-[#F472B6] uppercase tracking-wider mb-2">${esc(i.rol)}</p>
+        <p class="text-sm text-gray-300">${esc(i.charla)}</p>
+      </article>`).join('');
+
+    // Ediciones anteriores y logos
+    $('#ediciones').innerHTML = JAM.ediciones.map(e => `
+      <a href="${e.url}" target="_blank" rel="noopener" class="w-44 md:w-48 block hover:scale-[1.03] transition-transform">
+        <div class="rounded-xl border-2 border-[#a64ca6] overflow-hidden p-0.5 bg-gray-900/60 hover:shadow-[0_0_24px_rgba(166,76,166,0.6)] transition-shadow clip-bevel-sm">
+          <img src="${e.img}" alt="Cartel Jam Attack ${e.anio}" class="w-full h-auto rounded-lg" />
+        </div>
+        <p class="mt-4 text-center text-yellow-400 font-display text-2xl font-bold tracking-widest">${e.anio}</p>
+      </a>`).join('');
+
+    const logo = l => `<div class="h-28 bg-white rounded-xl flex items-center justify-center border-2 border-[#a64ca6] p-4 hover:shadow-[0_0_22px_rgba(166,76,166,0.55)] hover:-translate-y-1 transition-all clip-bevel-sm"><a href="${l.url}" title="${esc(l.nombre)}" target="_blank" rel="noopener" class="w-full h-full flex items-center justify-center"><img src="${l.img}" alt="${esc(l.nombre)}" class="max-h-full max-w-full object-contain" /></a></div>`;
+    $('#logos-organiza').innerHTML = JAM.organiza.map(logo).join('');
+    $('#logos-colabora').innerHTML = JAM.colabora.map(logo).join('');
+
+    // Cuenta atrás
+    (function () {
+      const target = new Date(JAM.cuentaAtras).getTime();
+      const el = {
+        days: document.getElementById('days'),
+        hours: document.getElementById('hours'),
+        minutes: document.getElementById('minutes'),
+        seconds: document.getElementById('seconds')
+      };
+      const p2 = n => String(n).padStart(2, '0');
+      const p3 = n => String(n).padStart(3, '0');
+      function tick() {
+        const d = Math.max(0, target - Date.now());
+        el.days.textContent = p3(Math.floor(d / 864e5));
+        el.hours.textContent = p2(Math.floor(d % 864e5 / 36e5));
+        el.minutes.textContent = p2(Math.floor(d % 36e5 / 6e4));
+        el.seconds.textContent = p2(Math.floor(d % 6e4 / 1e3));
+      }
+      tick();
+      setInterval(tick, 1000);
+    })();
+    
+  </script>
+
+</body>
+
+</html>

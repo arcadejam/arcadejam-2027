@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Jam Attack 4 - Cartel</title>
+  <style>
+    /* Cartel editable Jam Attack 4 · Estética synthwave retro-arcade · Edita el texto, cambia la imagen del personaje y exporta a PDF o imprime.*/
+    /* ===== Reset / base ===== */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --bg-1: #1a0b2e;
+      --bg-2: #2d1150;
+      --bg-3: #3a1456;
+      --magenta: #ff2fa0;
+      --magenta-2: #e91ec4;
+      --cyan: #22d3ee;
+      --cyan-2: #4dd8ff;
+      --yellow: #ffd24a;
+      --orange: #f5a45c;
+      --lav: #e8d8f0;
+      --ink: #0b0617;
+    }
+
+    html,
+    body {
+      height: 100%;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, sans-serif;
+      background: transparent;
+      color: #fff;
+      min-height: 100%;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    /* ===== Toolbar ===== */
+    .toolbar {
+      position: sticky;
+      top: 8px;
+      z-index: 50;
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: center;
+      background: rgba(20, 8, 40, .85);
+      backdrop-filter: blur(6px);
+      border: 1px solid rgba(255, 47, 160, .35);
+      border-radius: 12px;
+      padding: 10px 14px;
+      margin-bottom: 18px;
+      box-shadow: 0 0 22px rgba(255, 47, 160, .25);
+      max-width: 760px;
+    }
+
+    .toolbar button,
+    .toolbar label.btn {
+      cursor: pointer;
+      font-family: 'Press Start 2P', monospace, system-ui;
+      font-size: 11px;
+      letter-spacing: .5px;
+      text-transform: uppercase;
+      color: #fff;
+      background: linear-gradient(90deg, var(--magenta), var(--cyan));
+      border: none;
+      border-radius: 8px;
+      padding: 10px 14px;
+      box-shadow: 0 0 12px rgba(255, 47, 160, .5);
+      transition: transform .12s ease, box-shadow .12s ease;
+    }
+
+    .toolbar button:hover,
+    .toolbar label.btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 0 18px rgba(34, 211, 238, .7);
+    }
+
+    .toolbar .hint {
+      color: var(--lav);
+      font-size: 11px;
+      opacity: .8;
+      align-self: center;
+      font-family: system-ui;
+    }
+
+    #fileInput {
+      display: none;
+    }
+
+    /* ===== Poster frame ===== */
+    .poster-wrap {
+      width: 100%;
+      max-width: none;
+      padding: 10px;
+    }
+
+    .poster {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 5 / 7;
+      border-radius: 22px;
+      overflow: hidden;
+      background: linear-gradient(180deg, var(--bg-1) 0%, var(--bg-2) 55%, var(--bg-3) 100%);
+      border: 3px solid rgba(166, 76, 166, .9);
+      box-shadow:
+        0 0 0 2px rgba(255, 47, 160, .25),
+        0 0 25px rgba(166, 76, 166, .6),
+        0 0 60px rgba(166, 76, 166, .45),
+        0 0 100px rgba(34, 211, 238, .12),
+        0 18px 50px rgba(0, 0, 0, .55);
+      isolation: isolate;
+    }
+
+    /* === Neon speed streaks === */
+    .streaks {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      overflow: hidden;
+      opacity: .9;
+      pointer-events: none;
+    }
+
+    .streaks i {
+      position: absolute;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--magenta), transparent);
+      transform-origin: left center;
+      transform: rotate(28deg);
+      filter: blur(.4px);
+      opacity: .7;
+    }
+
+    .streaks i.c {
+      background: linear-gradient(90deg, transparent, var(--cyan), transparent);
+    }
+
+    .streaks i.w {
+      background: linear-gradient(90deg, transparent, #fff, transparent);
+      opacity: .35;
+    }
+
+    /* big sun/arc glow behind character */
+    .sunglow {
+      position: absolute;
+      right: -8%;
+      bottom: 18%;
+      width: 70%;
+      aspect-ratio: 1;
+      border-radius: 50%;
+      background: radial-gradient(circle at 50% 50%, rgba(245, 164, 92, .95) 0%, rgba(255, 210, 74, .65) 38%, rgba(255, 47, 160, .25) 62%, transparent 72%);
+      filter: blur(2px);
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    .sunglow::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      background: repeating-linear-gradient(0deg, transparent 0 6px, rgba(26, 11, 46, .55) 6px 9px);
+      mask: linear-gradient(180deg, transparent 50%, #000 52%);
+    }
+
+    /* horizon line grid */
+    .grid {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 42%;
+      z-index: 2;
+      pointer-events: none;
+      background:
+        linear-gradient(transparent 0%, rgba(34, 211, 238, .12) 60%, rgba(255, 47, 160, .18) 100%),
+        repeating-linear-gradient(90deg, transparent 0 38px, rgba(34, 211, 238, .35) 38px 39px),
+        repeating-linear-gradient(0deg, transparent 0 38px, rgba(34, 211, 238, .35) 38px 39px);
+      transform: perspective(280px) rotateX(62deg);
+      transform-origin: 50% 100%;
+      mask: linear-gradient(180deg, transparent 0%, #000 35%);
+    }
+
+    /* === Layers === */
+    .layer {
+      position: absolute;
+      z-index: 5;
+    }
+
+    .top-banner {
+      top: 3.5%;
+      left: 4%;
+      right: 4%;
+      text-align: center;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: rgba(10, 5, 18, .45);
+      border: 1.5px solid rgba(255, 47, 160, .6);
+      box-shadow: 0 0 14px rgba(255, 47, 160, .45), inset 0 0 14px rgba(34, 211, 238, .18);
+    }
+
+    .top-banner .t1 {
+      font-family: 'Press Start 2P', monospace, system-ui;
+      font-size: clamp(7px, 1.6vw, 11px);
+      letter-spacing: .3px;
+      line-height: 1.3;
+      color: #fff;
+      text-shadow: 0 0 6px var(--magenta), 0 0 10px var(--magenta);
+    }
+
+    /* Title block */
+    .title-block {
+      top: 15%;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 96%;
+      text-align: center;
+    }
+
+    .brackets {
+      display: flex;
+      justify-content: center;
+      align-items: stretch;
+      gap: 10px;
+    }
+
+    .bracket {
+      width: 14px;
+      border: 3px solid;
+      border-radius: 4px;
+    }
+
+    .bracket.l {
+      border-color: var(--cyan);
+      box-shadow: 0 0 10px var(--cyan);
+    }
+
+    .bracket.r {
+      border-color: var(--magenta);
+      box-shadow: 0 0 10px var(--magenta);
+    }
+
+    .jam-title {
+      flex: 1;
+      font-family: 'Press Start 2P', monospace, system-ui;
+      font-weight: 700;
+      line-height: .95;
+      font-size: clamp(18px, 9vw, 56px);
+      color: #fff;
+      letter-spacing: .5px;
+      padding: 4px 6px;
+      text-shadow:
+        -2px 0 var(--magenta),
+        2px 0 var(--cyan),
+        0 0 8px rgba(255, 47, 160, .8),
+        0 0 18px rgba(34, 211, 238, .5);
+    }
+
+    .jam-title .num {
+      color: var(--yellow);
+      font-size: 1.5em;
+      vertical-align: -0.05em;
+      text-shadow:
+        -2px 0 var(--magenta),
+        2px 0 var(--cyan),
+        0 0 12px var(--yellow);
+    }
+
+    /* Date line */
+    .date-line {
+      top: 36%;
+      left: 6%;
+      width: 56%;
+      text-align: left;
+    }
+
+    .date-line .venue {
+      font-family: 'Press Start 2P', monospace, system-ui;
+      font-size: clamp(8px, 1.9vw, 12px);
+      color: var(--lav);
+      text-shadow: 0 0 8px var(--magenta);
+      letter-spacing: .3px;
+      line-height: 1.3;
+    }
+
+    .date-line .date {
+      margin-top: 10px;
+      font-family: 'Press Start 2P', monospace, system-ui;
+      font-size: clamp(10px, 2.7vw, 17px);
+      color: var(--yellow);
+      text-shadow: 0 0 8px var(--orange), 0 0 16px rgba(255, 210, 74, .6);
+      letter-spacing: .3px;
+      line-height: 1.25;
+    }
+
+    .date-line .time {
+      margin-top: 6px;
+      font-family: 'Press Start 2P', monospace, system-ui;
+      font-size: clamp(7px, 1.7vw, 11px);
+      color: #fff;
+      text-shadow: 0 0 8px var(--magenta);
+      line-height: 1.3;
+    }
+
+    .rule {
+      margin: 10px 0 0;
+      height: 2px;
+      width: 80%;
+      background: linear-gradient(90deg, transparent, var(--magenta), var(--yellow), var(--cyan), transparent);
+      box-shadow: 0 0 8px rgba(255, 47, 160, .6);
+    }
+
+    /* Feature bullets */
+    .features {
+      top: 50%;
+      left: 6%;
+      width: 50%;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .feat {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-family: 'Press Start 2P', monospace, system-ui;
+      font-size: clamp(7px, 1.85vw, 11px);
+      color: var(--lav);
+      text-shadow: 0 0 6px rgba(255, 47, 160, .7);
+      line-height: 1.3;
+    }
+
+    .feat>span {
+      line-height: 1.3;
+    }
+
+    .feat .heart {
+      width: 14px;
+      height: 13px;
+      flex: 0 0 14px;
+      background: var(--magenta);
+      clip-path: path("M7 12 L1 6.5 A3.3 3.3 0 0 1 7 2 A3.3 3.3 0 0 1 13 6.5 Z");
+      filter: drop-shadow(0 0 6px var(--magenta));
+    }
+
+    .feat .hi {
+      color: var(--yellow);
+      text-shadow: 0 0 8px var(--yellow);
+    }
+
+    /* Hero character */
+    .hero {
+      right: 4%;
+      bottom: 20%;
+      width: 32%;
+      z-index: 6;
+      cursor: pointer;
+      transition: transform .2s ease;
+    }
+
+    .hero:hover {
+      transform: scale(1.03);
+    }
+
+    .hero img {
+      width: 100%;
+      height: auto;
+      display: block;
+      filter:
+        drop-shadow(0 0 10px rgba(34, 211, 238, .5)) drop-shadow(0 0 20px rgba(255, 47, 160, .35));
+    }
+
+    .hero .hint {
+      position: absolute;
+      left: 50%;
+      bottom: -18px;
+      transform: translateX(-50%);
+      font-family: system-ui;
+      font-size: 10px;
+      color: var(--lav);
+      background: rgba(10, 5, 18, .7);
+      padding: 3px 8px;
+      border-radius: 10px;
+      white-space: nowrap;
+      opacity: 0;
+      transition: opacity .2s;
+      pointer-events: none;
+    }
+
+    .hero:hover .hint {
+      opacity: 1;
+    }
+
+    /* CTA banner */
+    .cta {
+      left: 6%;
+      right: 6%;
+      bottom: 16%;
+      text-align: center;
+      padding: 9px 12px;
+      background: linear-gradient(90deg, rgba(34, 211, 238, .18), rgba(255, 47, 160, .18));
+      border: 2px solid transparent;
+      border-image: linear-gradient(90deg, var(--cyan), var(--magenta)) 1;
+      box-shadow: 0 0 14px rgba(34, 211, 238, .4), inset 0 0 10px rgba(255, 47, 160, .25);
+      transform: skewX(-6deg);
+    }
+
+    .cta span {
+      display: inline-block;
+      transform: skewX(6deg);
+      font-family: 'Press Start 2P', monospace, system-ui;
+      font-size: clamp(8px, 2.2vw, 13px);
+      color: var(--orange);
+      text-shadow: 0 0 8px var(--orange), 0 0 14px rgba(245, 164, 92, .6);
+      letter-spacing: .5px;
+    }
+
+    /* Free entry pill */
+    .free {
+      bottom: 9.5%;
+      left: 50%;
+      transform: translateX(-50%);
+      font-family: 'Press Start 2P', monospace, system-ui;
+      font-size: clamp(10px, 2.6vw, 14px);
+      color: #fff;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(10, 5, 18, .6);
+      border: 1.5px solid var(--yellow);
+      box-shadow: 0 0 10px var(--yellow);
+      text-shadow: 0 0 8px var(--yellow);
+      letter-spacing: 1px;
+    }
+
+    /* Sponsors footer */
+    .sponsors {
+      bottom: 0;
+      left: 0;
+      right: 0;
+      min-height: 7%;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 4px 10px;
+      padding: 6px 12px;
+      background: linear-gradient(180deg, rgba(10, 5, 18, 0), rgba(10, 5, 18, .9));
+      z-index: 7;
+      font-family: 'Press Start 2P', monospace, system-ui;
+      font-size: clamp(6px, 1.25vw, 9px);
+      color: var(--lav);
+      opacity: .85;
+      letter-spacing: .3px;
+      border-top: 1px solid rgba(34, 211, 238, .3);
+      line-height: 1.4;
+    }
+
+    .sponsors .sep {
+      color: var(--magenta);
+    }
+
+    /* fonts: prefer Press Start 2P; fallback graceful */
+    @font-face {
+      font-family: 'Press Start 2P';
+      font-display: swap;
+      src: local('Press Start 2P');
+    }
+
+    /* ===== Ajuste de maquetación: todo escala con el ancho del cartel (cqw) ===== */
+    .poster {
+      container-type: inline-size;
+    }
+
+    .top-banner {
+      top: 4.5cqw;
+      padding: 2.5cqw 3cqw;
+    }
+
+    .top-banner .t1 {
+      font-size: 2.5cqw;
+      line-height: 1.5;
+    }
+
+    .title-block {
+      top: 19cqw;
+    }
+
+    .brackets {
+      gap: 2cqw;
+    }
+
+    .bracket {
+      width: 3.6cqw;
+      flex: none;
+    }
+
+    .jam-title {
+      min-width: 0;
+      font-size: 8.4cqw;
+      line-height: 1.1;
+      padding: 1cqw 0;
+    }
+
+    .date-line {
+      top: 45cqw;
+    }
+
+    .date-line .venue {
+      font-size: 2.7cqw;
+      line-height: 1.5;
+    }
+
+    .date-line .date {
+      font-size: 4cqw;
+      line-height: 1.35;
+      margin-top: 1.8cqw;
+    }
+
+    .date-line .time {
+      font-size: 2.3cqw;
+      line-height: 1.5;
+      margin-top: 1.5cqw;
+    }
+
+    .rule {
+      margin-top: 1.8cqw;
+    }
+
+    .features {
+      top: 78cqw;
+      gap: 2cqw;
+    }
+
+    .feat {
+      font-size: 2.5cqw;
+      gap: 2cqw;
+    }
+
+    .hero {
+      top: 50cqw;
+      bottom: 37cqw;
+    }
+
+    .hero img {
+      height: 100%;
+      object-fit: contain;
+      object-position: center bottom;
+    }
+
+    .hero .hint {
+      bottom: 0;
+    }
+
+    .cta {
+      bottom: 22.5cqw;
+      padding: 2cqw 3cqw;
+    }
+
+    .cta span {
+      font-size: 2.8cqw;
+      line-height: 1.5;
+    }
+
+    .free {
+      bottom: 13cqw;
+      width: max-content;
+      white-space: nowrap;
+      font-size: 3.4cqw;
+      padding: 1.6cqw 3.5cqw;
+    }
+
+    .sponsors {
+      font-size: 2.1cqw;
+      gap: 1cqw 2.5cqw;
+      padding: 2cqw 3cqw;
+    }
+  </style>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+  <!-- Poster -->
+  <div class="poster-wrap">
+    <div class="poster" id="poster">
+
+      <!-- neon streaks -->
+      <div class="streaks" id="streaks"></div>
+      <!-- horizon grid -->
+      <div class="grid"></div>
+      <!-- sun glow behind character -->
+      <div class="sunglow"></div>
+
+      <!-- top banner -->
+      <div class="layer top-banner">
+        <div class="t1">IV JORNADA DE VIDEOJUEGOS INDIE Y PROGRAMACIÓN</div>
+      </div>
+
+      <!-- title -->
+      <div class="layer title-block">
+        <div class="brackets">
+          <div class="bracket l"></div>
+          <div class="jam-title">JAM ATTACK!&nbsp;<span class="num">4</span></div>
+          <div class="bracket r"></div>
+        </div>
+      </div>
+
+      <!-- date / venue -->
+      <div class="layer date-line">
+        <div class="venue">CASA DE LA CULTURA · VIATOR</div>
+        <div class="date">11 Y 12 DE JUNIO DE 2027</div>
+        <div class="time">11:00 A 14:00 · 17:00 A 20:00</div>
+        <div class="rule"></div>
+      </div>
+
+      <!-- feature bullets -->
+      <div class="layer features">
+        <div class="feat"><span class="heart"></span><span>CREA TU JUEGO Y GANA <span class="hi">PREMIOS</span></span>
+        </div>
+        <div class="feat"><span class="heart"></span><span>PROYECTOS · STANDS ·
+            VR</span></div>
+        <div class="feat"><span class="heart"></span><span>TALLERES Y
+            CONFERENCIAS</span></div>
+      </div>
+
+      <!-- hero -->
+      <div class="layer hero" id="heroBox">
+        <img id="heroImg" alt="Personaje Jam Attack" src="cartel_heroImg.png" />
+      </div>
+
+      <!-- CTA -->
+      <div class="layer cta"><span>¡VEN Y PARTICIPA CON TU VIDEOJUEGO!</span></div>
+
+      <!-- free entry -->
+      <div class="layer free">ENTRADA GRATUITA</div>
+
+      <!-- sponsors -->
+      <div class="layer sponsors">
+        <span>AYTO. DE VIATOR</span><span class="sep">◆</span>
+        <span>UPWARE</span><span class="sep">◆</span>
+        <span>LAQUERIA</span><span class="sep">◆</span>
+        <span>DIP. GRANADA</span><span class="sep">◆</span>
+        <span>ARCADE BITS</span>
+      </div>
+
+    </div>
+  </div>
+
+  <script>
+    // --- Speed streaks (decorative, randomised once) ---
+    (function () {
+      const c = document.getElementById('streaks');
+      const colors = ['', 'c', 'w'];
+      for (let i = 0; i < 28; i++) {
+        const s = document.createElement('i');
+        s.className = colors[i % colors.length];
+        s.style.top = (Math.random() * 100) + '%';
+        s.style.left = (Math.random() * 70 - 10) + '%';
+        s.style.width = (40 + Math.random() * 180) + 'px';
+        s.style.transform = 'rotate(' + (20 + Math.random() * 16) + 'deg)';
+        s.style.opacity = (0.25 + Math.random() * 0.6).toFixed(2);
+        c.appendChild(s);
+      }
+    })();
+
+    // --- Avoid dragging the hero image by accident ---
+    document.getElementById('heroImg').addEventListener('dragstart', e => e.preventDefault());
+  </script>
+</body>
+
+</html>

@@ -1,0 +1,180 @@
+.font-press-start {
+    font-family: 'Press Start 2P', monospace;
+}
+
+@keyframes float {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-35px);
+    }
+}
+
+.animate-float {
+    animation: float 2.5s ease-in-out infinite;
+}
+
+#cartel [contenteditable="true"] {
+    outline: 1px dashed #facc15;
+    outline-offset: 2px;
+    cursor: text;
+}
+
+@media print {
+    body>*:not(#cartel-print) {
+        display: none !important;
+    }
+
+    #cartel-print {
+        display: block !important;
+        padding: 0 !important;
+    }
+
+    .no-print {
+        display: none !important;
+    }
+
+    #cartel {
+        box-shadow: none !important;
+        max-width: 100% !important;
+    }
+}
+
+/* === Estilos de Jam Attack 4 === */
+/* Esquinas cortadas estilo arcade */
+.clip-bevel {
+    clip-path: polygon(14px 0, calc(100% - 14px) 0, 100% 14px, 100% calc(100% - 14px), calc(100% - 14px) 100%, 14px 100%, 0 calc(100% - 14px), 0 14px);
+}
+
+.clip-bevel-sm {
+    clip-path: polygon(8px 0, calc(100% - 8px) 0, 100% 8px, 100% calc(100% - 8px), calc(100% - 8px) 100%, 8px 100%, 0 calc(100% - 8px), 0 8px);
+}
+
+/* Borde neón cian/magenta bicolor (border-image, sin máscaras) */
+.neon-card {
+    position: relative;
+    background: rgba(17, 9, 26, .82);
+    border: 2px solid transparent;
+    border-image: linear-gradient(135deg, #22d3ee, #a64ca6 45%, #ff2fa0 100%) 1;
+    box-shadow: 0 0 22px rgba(166, 76, 166, .35), 0 0 50px rgba(34, 211, 238, .08);
+}
+
+.neon-card:hover {
+    box-shadow: 0 0 30px rgba(166, 76, 166, .55), 0 0 60px rgba(34, 211, 238, .18);
+}
+
+/* Tipografía display secundaria */
+.font-display {
+    font-family: 'Orbitron', system-ui, sans-serif;
+}
+
+/* Hero: scanlines sutiles */
+.scanlines {
+    background-image: repeating-linear-gradient(0deg, rgba(255, 255, 255, .025) 0 1px, transparent 1px 3px);
+}
+
+/* Countdown tipo marcador arcade */
+.arcade-digit {
+    background: #0a0512;
+    border: 1.5px solid #22d3ee;
+    box-shadow: 0 0 10px rgba(34, 211, 238, .5), inset 0 0 8px rgba(34, 211, 238, .25);
+    color: #22d3ee;
+    text-shadow: 0 0 8px #22d3ee;
+    font-family: 'Press Start 2P', monospace;
+}
+
+.arcade-sep {
+    color: #ff2fa0;
+    text-shadow: 0 0 10px #ff2fa0;
+}
+
+/* Timeline programa */
+.tl {
+    position: relative;
+    padding-left: 28px;
+}
+
+.tl::before {
+    content: "";
+    position: absolute;
+    left: 9px;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: linear-gradient(180deg, #22d3ee, #a64ca6, #ff2fa0);
+    box-shadow: 0 0 8px rgba(166, 76, 166, .6);
+}
+
+.tl-item {
+    position: relative;
+}
+
+.tl-item::before {
+    content: "";
+    position: absolute;
+    left: -24px;
+    top: 6px;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: #0a0512;
+    border: 2px solid #22d3ee;
+    box-shadow: 0 0 8px #22d3ee;
+}
+
+.tl-item.hot::before {
+    border-color: #ff2fa0;
+    box-shadow: 0 0 10px #ff2fa0;
+    background: #ff2fa0;
+}
+
+/* Mascota chibi flotante */
+.mascot {
+    filter: drop-shadow(0 0 12px rgba(34, 211, 238, .5)) drop-shadow(0 0 22px rgba(255, 47, 160, .35));
+    animation: bob 4s ease-in-out infinite;
+}
+
+@keyframes bob {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .mascot {
+        animation: none;
+    }
+}
+
+/* Botón CTA neón */
+.btn-neon {
+    background: linear-gradient(90deg, #a64ca6, #ff2fa0);
+    box-shadow: 0 5px 0 #4a004a, 0 0 18px rgba(255, 47, 160, .5);
+}
+
+.btn-neon:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 7px 0 #4a004a, 0 0 26px rgba(255, 47, 160, .7);
+}
+
+/* Sección divider arcade */
+.arcade-rule {
+    height: 2px;
+    background: linear-gradient(90deg, transparent, #22d3ee, #a64ca6, #ff2fa0, transparent);
+    box-shadow: 0 0 8px rgba(166, 76, 166, .5);
+}
+
+/* Mejoras de scroll para anclas bajo nav fija */
+section[id] {
+    scroll-margin-top: 84px;
+}
